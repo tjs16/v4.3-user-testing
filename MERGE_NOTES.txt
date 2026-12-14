@@ -1,0 +1,40 @@
+MERGE NOTES - centerpty-userapp-v43-github-merged-test.zip
+Built locally here from two zips. GitHub was NOT touched for this file: no push, no branch edits.
+This is a SOURCE zip (not APK). It was NOT compiled here - the laptop flutter run is the compile check.
+
+BASE (kept as-is, GitHub clean zip 881899d code):
+- Grid view + toggle + ModernProductCard (modern_product_card.dart, item_view, store_screen)
+- No-more-items / load-more markers (paginated_list_view)
+- CustomImage real-size decode (no 100px cap), correct custom_asset_image_widget
+- Store fetch limit=1000, previous-store restore on failed refetch
+- Blue 0095E0 themes + snackbars, Centerpty branding/copyright/FB ids/assetlinks
+- Analytics helper + firebase_analytics/sentry/facebook deps and logging (in pubspec.yaml/main.dart)
+- back_to_top docking, vendorStores handleError:false, S1 service-request screens, S1 banner code
+
+TAKEN FROM LAST TEST ZIP (FINAL-PASSPORT-SHOPIMAGE-BANNERSHARP):
+- Missing complete assets only (434 files): assets/image PNG set incl. rider/ (369), assets/font DMSans (4),
+  ios/Runner AppIcon + LaunchImage (50), android res mipmaps/launch_image/notification_icon/raw ring (8),
+  assets/notification.wav ring A (1), web favicon+logo (2). Files that only differed were NOT overwritten.
+- baseUrl domain only: dash.centerpty.com -> test.centerpty.com in lib/util/app_constants.dart (1 line).
+- Passport/document language keys ported into en.json/es.json from the last zip (Document Request,
+  Documents Required etc; 37 en + 36 es keys, plus pharmacies-worded keys). Copyright stayed Centerpty.
+- Module label: literal 'Pharmacy' -> 'pharmacy'.tr in 8 files (9 spots).
+- android/app/google-services.json copied by path from the last zip without opening it.
+
+SPLASH GAP: assets/image/centerpty_splash.png is missing from BOTH source zips (stripped from the GitHub zip,
+never in the last zip). Nothing was invented: Images.splash now points at assets/image/logo.png, the asset the
+last zip's splash screen itself used. S1 white splash design (width 240) kept. If you have the real
+centerpty_splash.png, drop it in at that path/name and point the constant back.
+
+LANGUAGES: English/Spanish only. ar.json/bn.json from the last zip were deliberately NOT restored.
+
+EXCLUDED from this zip (names only): bash.exe.stackdump, sixammart_user_app.textClipping.
+No .env, key.properties, jks/keystore/pem, .git, build or .dart_tool files were included.
+android/key.properties.example (template, no secrets) is kept.
+
+PHASE 2 GITHUB UPLOAD:
+- This same merged tree was then pushed to tjs16/v4.3-user-testing branch main (private test repo).
+- Stricter GitHub exclusions applied for the push only: android/app/google-services.json,
+  ios/Runner/GoogleService-Info.plist, ios/GoogleService-Info.plist were NOT pushed.
+  The chat ZIP (centerpty-userapp-v43-github-merged-test.zip) still carries google-services.json by path-copy.
+- Target repo main before push contained only an initial README (# v4.3-user-testing / test 4.3 version).

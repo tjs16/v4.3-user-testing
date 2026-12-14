@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.centerpty.userapp",
+      "sha256_cert_fingerprints": [
+        "71:22:6E:B1:1C:3E:B9:4B:87:62:EB:35:A8:9B:C3:01:BD:96:93:2C:85:A9:69:FD:04:C8:7F:FC:E5:BD:35:EB"
+      ]
+    }
+  }
+]

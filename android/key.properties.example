@@ -1,0 +1,5 @@
+storePassword=CHANGE_ME_IN_CODEMAGIC
+keyPassword=CHANGE_ME_IN_CODEMAGIC
+keyAlias=CHANGE_ME_IN_CODEMAGIC
+storeFile=CHANGE_ME_IN_CODEMAGIC.jks
+# Placeholder only. Codemagic/Wallet supplies real values at build time. Never commit real key.properties or .jks.
